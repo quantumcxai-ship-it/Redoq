@@ -74,6 +74,8 @@
       }
     </script>
     
+    <!-- Fetch the 3D model early so the hero figure is not held up by the images -->
+    <link rel="preload" href="model.glb" as="fetch" crossorigin fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,200;0,400;1,400&display=swap" rel="stylesheet">
@@ -1514,7 +1516,7 @@
                 An AI-driven food delivery and restaurant EPOS management system. Features white-label ordering webservices, real-time driver dispatching, and slot-based kitchen optimization.
               </p>
               <div class="card-preview-container">
-                <img src="companies/KuickFood_preview.png" class="card-preview-img" alt="Kuick Food Preview" />
+                <img src="companies/KuickFood_preview.webp" fetchpriority="low" decoding="async" class="card-preview-img" alt="Kuick Food Preview" />
               </div>
             </div>
           </div>
@@ -1530,7 +1532,7 @@
                 A highly secure remote access and IT administration tool. Enables encrypted, fast file transfers, cross-platform remote desktop control, and central system management.
               </p>
               <div class="card-preview-container">
-                <img src="companies/KuickConnect_preview.png" class="card-preview-img" alt="Kuick Connect Preview" />
+                <img src="companies/KuickConnect_preview.webp" fetchpriority="low" decoding="async" class="card-preview-img" alt="Kuick Connect Preview" />
               </div>
             </div>
           </div>
@@ -1546,7 +1548,7 @@
                 A visual drag-and-drop development platform. Allows developers to design user interfaces and export production-ready code with complete styling control.
               </p>
               <div class="card-preview-container">
-                <img src="companies/KuickStudio_preview.png" class="card-preview-img" alt="Kuick Studio Preview" />
+                <img src="companies/KuickStudio_preview.webp" fetchpriority="low" decoding="async" class="card-preview-img" alt="Kuick Studio Preview" />
               </div>
             </div>
           </div>
@@ -1599,7 +1601,7 @@
     
     <div class="glass-container" id="glass-container">
       <div id="glass-gradient" class="glass-gradient-wrapper">
-        <img src="gradient.png" class="glass-gradient-img" alt="Gradient" />
+        <img src="gradient.webp" fetchpriority="low" decoding="async" class="glass-gradient-img" alt="Gradient" />
         <div class="gradient-content">
           <div class="gc-top-left animated-title" id="phase3-title">Deliver custom digital transformation<br>backed by robust engineering</div>
           <div class="gc-bottom">
@@ -1950,7 +1952,7 @@ loader.load(
     
     // Expose the model globally so the animate loop can access and move it
     window.mainModel = model;
-    window.mainModel.visible = false; // Hidden until preloader finishes
+    window.mainModel.visible = preloaderDone; // Hidden until preloader finishes; shown at once if the model loads after it
 
     // Offset the focal point to the left (-1.8) so the model appears on the right side.
     // Set the focal target slightly higher (0.5) and camera lower (-1.0) for a heroic upward angle.
@@ -3307,7 +3309,7 @@ function animate(time) {
 
   // Animate the spectacular reveal (slower and smoother)
   // Only start the reveal AFTER the preloader finishes scattering!
-  if (preloaderDone && shaderUniforms.uRevealProgress.value < 0.999) {
+  if (preloaderDone && window.mainModel && shaderUniforms.uRevealProgress.value < 0.999) {
     if (!window.revealStartTime) {
       // Delay model reveal by 0.5s so the text gets a head start
       window.revealStartTime = shaderUniforms.time.value + 0.5; 
